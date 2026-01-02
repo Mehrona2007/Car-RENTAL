@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+
+    <!----------NAVBAR---------->
+    <nav class="bg-white   ">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center border">
+            <!----------------logo-------------->
+           <h1 class="text-2xl font-bold flex items-center gap-2 justify-center ">
+  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 512 512">
+    <path fill="currentColor" d="M488 224c-3-5-32.61-17.79-32.61-17.79c5.15-2.66 8.67-3.21 8.67-14.21c0-12-.06-16-8.06-16h-27.14c-.11-.24-.23-.49-.34-.74c-17.52-38.26-19.87-47.93-46-60.95C347.47 96.88 281.76 96 256 96s-91.47.88-126.49 18.31c-26.16 13-25.51 19.69-46 60.95c0 .11-.21.4-.4.74H55.94c-7.94 0-8 4-8 16c0 11 3.52 11.55 8.67 14.21C56.61 206.21 28 220 24 224s-8 32-8 80s4 96 4 96h11.94c0 14 2.06 16 8.06 16h80c6 0 8-2 8-16h256c0 14 2 16 8 16h82c4 0 6-3 6-16h12s4-49 4-96s-5-75-8-80m-362.74 44.94A517 517 0 0 1 70.42 272c-20.42 0-21.12 1.31-22.56-11.44a72.2 72.2 0 0 1 .51-17.51L49 240h3c12 0 23.27.51 44.55 6.78a98 98 0 0 1 30.09 15.06C131 265 132 268 132 268Zm247.16 72L368 352H144s.39-.61-5-11.18c-4-7.82 1-12.82 8.91-15.66C163.23 319.64 208 304 256 304s93.66 13.48 108.5 21.16C370 328 376.83 330 372.42 341Zm-257-136.53a96 96 0 0 1-9.7.07c2.61-4.64 4.06-9.81 6.61-15.21c8-17 17.15-36.24 33.44-44.35c23.54-11.72 72.33-17 110.23-17s86.69 5.24 110.23 17c16.29 8.11 25.4 27.36 33.44 44.35c2.57 5.45 4 10.66 6.68 15.33c-2 .11-4.3 0-9.79-.19Zm347.72 56.11C461 273 463 272 441.58 272a517 517 0 0 1-54.84-3.06c-2.85-.51-3.66-5.32-1.38-7.1a93.8 93.8 0 0 1 30.09-15.06c21.28-6.27 33.26-7.11 45.09-6.69a3.22 3.22 0 0 1 3.09 3a70.2 70.2 0 0 1-.49 17.47Z"/>
+  </svg>
+  Car Rental
+</h1>
+
+                <!-------------menu icon---------->
+                <button id="menuBtn" class="md:hidden text-3xl"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none"><path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"/><path fill="currentColor" d="M20 17.5a1.5 1.5 0 0 1 .144 2.993L20 20.5H4a1.5 1.5 0 0 1-.144-2.993L4 17.5zm0-7a1.5 1.5 0 0 1 0 3H4a1.5 1.5 0 0 1 0-3zm0-7a1.5 1.5 0 0 1 0 3H4a1.5 1.5 0 1 1 0-3z"/></g></svg>
+                </button>
+                <!---------DESKTOP MENU------------->
+                <ul class="hidden md:flex space-x-8 text-lg font-medium">
+                    <li><a href="./index.html" class="block hover:text-[rgb(90,56,224)]">Bosh sahif</a></li>
+                    <li><a href="./vehicles.html" class=" hover:text-[rgb(90,56,224)]">Vehicles</a></li>
+                    <li><a href="./details.html" class=" hover:text-[rgb(90,56,224)]">Details</a></li>
+                    <li><a href="./about.html" class=" hover:text-[rgb(90,56,224)]">About Us</a></li>
+                    <li><a href="./contact.html" class=" hover:text-[rgb(90,56,224)]">Contact Us</a></li>
+                </ul>
+
+<div class="mx-ayto px-4 justify-between item-center py-4 hidden md:flex">
+    <h1 class="text-1xl flex items-center gap-2 justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 56 56">
+            <path fill="rgb(90,56,224)" d="M28 51.906c13.055 0 23.906-10.851 23.906-23.906c0-13.078-10.875-23.906-23.93-23.906C14.899 4.094 4.095 14.922 4.095 28c0 13.055 10.828 23.906 23.906 23.906m-6.117-18.07c-5.813-5.79-9.516-13.172-5.133-17.555c.258-.258.539-.515.797-.773c1.336-1.266 2.625-1.195 3.773.422l3.047 4.336c1.031 1.5.773 2.343-.328 3.515l-.961 1.055c-.351.328-.21.773-.047 1.055c.446.843 1.711 2.343 3.07 3.703c1.407 1.406 2.836 2.601 3.727 3.093c.328.188.797.235 1.102-.046l1.007-.961c1.125-1.102 2.04-1.383 3.493-.352a319 319 0 0 0 4.43 3.094c1.476 1.078 1.827 2.414.327 3.773c-.257.258-.492.54-.75.797c-4.382 4.36-11.742.656-17.554-5.156"/>
+        </svg>
+        Need help? <br> +996 247-1680
+    </h1>
+</div>
+
+        <!------------MOBIL MENU (bosilganda chiqadi)------------------>
+        <ul id="mobilMenu" class="hidden flex-col md:hidden bg-green-600 text-lg font-medium text-center space-y-2 py-4">
+            <li><a href="./index.html" class="block hover:text-[rgb(90,56,224)]">Bosh sahif</a></li>
+                    <li><a href="./vehicles.html" class="block hover:text-[rgb(90,56,224)]">Vehicles</a></li>
+                    <li><a href="./details.html" class="block hover:text-[rgb(90,56,224)]">Details</a></li>
+                    <li><a href="./about.html" class="block hover:text-[rgb(90,56,224)]">About Us</a></li>
+                    <li><a href="./contact.html" class="block hover:text-[rgb(90,56,224)]">Contact Us</a></li>
+        </ul>
+
+       
+    </nav>
+
+
+
+     <section class="py-10 border">
+  <div class="max-w-7xl mx-auto px-4 flex justify-center items-center">
+    
+    <!-- MAIN CARD -->
+    <div class="bg-[rgb(90,56,224)] w-full rounded-3xl p-6 md:p-10 relative overflow-hidden">
+
+      <!-- CONTENT -->
+      <div class="relative z-10">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mt-10">
+          Yoʻlni hech qachon <br> boʻlmaganidek his eting.
+        </h1>
+
+        <p class="mt-4 text-sm sm:text-base md:text-lg lg:text-xl text-white opacity-90">
+          Aliquam adipiscing velit semper morbi. Purus non eu <br class="hidden sm:block">
+          cursus porttitor tristique et gravida. Quis nunc interdum <br class="hidden sm:block">
+          gravida ullamcorper
+        </p>
+
+        <button id="openFormBtn"
+          class="mt-6 bg-orange-400 hover:bg-orange-500 transition text-white px-8 py-3 rounded-2xl">
+          Book now
+        </button>
+      </div>
+
+      <!-- CAR IMAGE -->
+      <div class="mt-10 md:mt-0 md:absolute md:right-6 md:top-20 flex justify-center">
+        <img src="./img/Imgs (1).png" alt="Car"
+          class="w-64 sm:w-80 md:w-96 lg:w-[430px]">
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY -->
+  <div id="overlay"
+    class="fixed inset-0 bg-black/50 hidden z-40"></div>
+
+  <!-- MODAL FORM -->
+  <div id="bookingForm"
+    class="fixed inset-0 hidden z-50 flex items-center justify-center px-4">
+
+    <div class="bg-white text-black p-6 rounded-3xl w-full max-w-sm shadow-xl space-y-4">
+      <h2 class="text-xl font-bold text-center">Book your car</h2>
+
+      <select class="w-full border px-3 py-2 rounded-lg">
+        <option>Car type</option>
+        <option>Sedan</option>
+        <option>SUV</option>
+      </select>
+
+      <select class="w-full border px-3 py-2 rounded-lg">
+        <option>Place of rental</option>
+        <option>Tashkent</option>
+        <option>Samarkand</option>
+      </select>
+
+      <input type="date" class="w-full border px-3 py-2 rounded-lg">
+      <input type="date" class="w-full border px-3 py-2 rounded-lg">
+
+      <button id="closeFormBtn"
+        class="w-full bg-orange-400 hover:bg-orange-500 text-white py-2 rounded-full">
+        Close
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-----------------------cards------------------------------>
+
+  <section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+
+      <!-- Item 1 -->
+      <div class="flex flex-col items-center">
+        <div class="w-14 h-14 flex items-center justify-center  mb-6">
+          <!-- Location icon -->
+           <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4c2.2 0 4 1.8 4 4c0 2.1-2.1 5.5-4 7.9c-1.9-2.5-4-5.8-4-7.9c0-2.2 1.8-4 4-4m0-2C8.7 2 6 4.7 6 8c0 4.5 6 11 6 11s6-6.6 6-11c0-3.3-2.7-6-6-6m0 4c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2m8 13c0 2.2-3.6 4-8 4s-8-1.8-8-4c0-1.3 1.2-2.4 3.1-3.2l.6.9c-1 .5-1.7 1.1-1.7 1.8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5c0-.7-.7-1.3-1.8-1.8l.6-.9c2 .8 3.2 1.9 3.2 3.2"/></svg>
+
+        </div>
+
+        <h3 class="text-lg font-semibold mb-2">Availability</h3>
+        <p class="text-gray-500 text-sm max-w-xs">
+          Diam tincidunt tincidunt erat at semper <br> fermentum. Id ultricies quis
+        </p>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="flex flex-col items-center">
+        <div class="w-14 h-14 flex items-center justify-center  mb-6">
+          <!-- Car icon -->
+         <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 16 16"><path fill="currentColor" d="m11.776 6.5l-.135-.048l-1.135-2.128A2.5 2.5 0 0 0 8.3 3H5.442A2.5 2.5 0 0 0 3.07 4.71l-.541 1.623A2.5 2.5 0 0 0 1 8.637V9.75c0 .71.423 1.32 1.03 1.595a2 2 0 0 0 3.907.155h4.126a2 2 0 0 0 3.907-.155A1.75 1.75 0 0 0 15 9.75v-.339a2.5 2.5 0 0 0-1.662-2.355l-1.51-.537V6.5zM5.442 4H6.5v2.5H3.527l.491-1.474A1.5 1.5 0 0 1 5.442 4M7.5 4h.8a1.5 1.5 0 0 1 1.324.794l.91 1.706H7.5zm4.103 3.5l1.4.498A1.5 1.5 0 0 1 14 9.411v.339c0 .175-.06.336-.16.464a2 2 0 0 0-3.777.286H5.937a2 2 0 0 0-3.777-.286A.75.75 0 0 1 2 9.75V8.637c0-.45.2-.86.52-1.137zM3 11a1 1 0 1 1 2 0a1 1 0 0 1-2 0m9-1a1 1 0 1 1 0 2a1 1 0 0 1 0-2"/></svg>
+
+        </div>
+
+        <h3 class="text-lg font-semibold mb-2">Comfort</h3>
+        <p class="text-gray-500 text-sm max-w-xs">
+          Gravida auctor fermentum morbi vulputate <br>
+ ac egestas orcietium convallis
+        </p>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="flex flex-col items-center">
+        <div class="w-14 h-14 flex items-center justify-center  mb-6">
+          <!-- Wallet icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g></svg>
+
+        </div>
+
+        <h3 class="text-lg font-semibold mb-2">Savings</h3>
+        <p class="text-gray-500 text-sm max-w-xs">
+          Pretium convallis id diam sed commodo <br> vestibulum lobortis volutpat
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+  <!--------------------Erat at semper ------------------>
+
+
+  <section class="max-w-7xl mx-auto px-6 py-20">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
+
+    <!-- Chap tomon (bo‘sh joy yoki rasm uchun) -->
+    <div></div>
+
+    <!-- O‘ng tomon -->
+    <div class="space-y-10">
+
+      <!-- Item 1 -->
+      <div class="flex gap-4">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-600 text-white text-sm font-semibold">
+          1
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900">
+            Erat at semper
+          </h3>
+          <p class="text-gray-500 text-sm mt-1">
+           Non amet fermentum est in enim at sit ullamcorper. Sit elementum <br> rhoncus nullam feugiat. Risus sem fermentum ...
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="flex gap-4">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-600 text-white text-sm font-semibold">
+          2
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900">
+            Urna nec vivamus risus duis arcu
+          </h3>
+          <p class="text-gray-500 text-sm mt-1">
+            Aliquam adipiscing velit semper morbi. Purus non eu cursus porttitor <br> tristique et gravida. Quis nunc interdum gravida ullamcorper
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="flex gap-4">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-600 text-white text-sm font-semibold">
+          3
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900">
+            Lobortis euismod imperdiet tempus
+          </h3>
+          <p class="text-gray-500 text-sm mt-1">
+            Viverra scelerisque mauris et nullam molestie et. Augue adipiscing <br> praesent nisl cras nunc luctus viverra nisi
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="flex gap-4">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-600 text-white text-sm font-semibold">
+          4
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900">
+            Cras nulla aliquet nam eleifend amet et
+          </h3>
+          <p class="text-gray-500 text-sm mt-1">
+           Aliquam adipiscing velit semper morbi. Purus non eu cursus porttitor <br>
+            tristique et gravida. Quis nunc interdum gravida ullamcorper sed <br>
+             integer. Quisque eleifend tincidunt vulputate libero 
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-----------------Choose the car that suits you-------------->
+
+
+<section class="max-w-7xl mx-auto px-6 py-14">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-10">
+    <h2 class="text-3xl font-bold text-gray-900">
+      Choose the car that <br> suits you
+    </h2>
+    <a href="#" class="text-sm font-medium text-gray-600 hover:text-indigo-600 flex items-center gap-1">
+      View all →
+    </a>
+  </div>
+
+  <!-- Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-sm p-5">
+      <div class="h-32  bg-gray-50 rounded-md mb-4 flex justify-center">
+        <img src="./img/Img.png" class="w-64 h-54" alt="">
+      </div>
+
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-semibold text-gray-900">Mercedes</h3>
+          <p class="text-xs text-gray-500">Sedan</p>
+        </div>
+        <div class="text-right">
+          <p class="text-indigo-600 font-semibold">$25</p>
+          <p class="text-xs text-gray-500">per day</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 text-xs text-gray-600 mt-4">
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M30 11V5h-6v2H14V4a2.003 2.003 0 0 0-2-2H4a2.003 2.003 0 0 0-2 2v8a2.003 2.003 0 0 0 2 2h8a2.003 2.003 0 0 0 2-2V9a3.003 3.003 0 0 1 3 3v9h-6v-2H5v6h6v-2h6v2a2.003 2.003 0 0 0 2 2h5v2h6v-6h-6v2h-5v-7h5v2h6v-6h-6v2h-5v-4a4.95 4.95 0 0 0-1.025-3H24v2ZM4 12V4h8v8Zm5 11H7v-2h2Zm17 2h2v2h-2Zm0-9h2v2h-2Zm0-9h2v2h-2Z"/>
+    </svg>
+    Automat
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <path d="M3.5 2a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zM4 14V9h1.796q.75 0 1.237.293t.725.85Q8 10.7 8 11.487q0 .792-.242 1.355a1.8 1.8 0 0 1-.732.861Q6.54 14 5.796 14zm1.666-4.194h-.692v3.385h.692q.343 0 .595-.103a1 1 0 0 0 .412-.315q.162-.213.241-.528q.084-.314.083-.74q0-.565-.144-.94a1.1 1.1 0 0 0-.436-.569q-.293-.19-.75-.19Z"/>
+        <path d="M3 0a2 2 0 0 0-2 2v13H.5a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1H11v-4a1 1 0 0 1 1 1v.5a1.5 1.5 0 0 0 3 0V8h.5a.5.5 0 0 0 .5-.5V4.324c0-.616 0-1.426-.294-2.081a1.97 1.97 0 0 0-.794-.907Q14.345.999 13.5 1a.5.5 0 0 0 0 1c.436 0 .716.086.9.195a.97.97 0 0 1 .394.458c.147.328.19.746.201 1.222H13.5a.5.5 0 0 0-.5.5V7.5a.5.5 0 0 0 .5.5h.5v4.5a.5.5 0 0 1-1 0V12a2 2 0 0 0-2-2V2a2 2 0 0 0-2-2zm7 2v13H2V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+      </g>
+    </svg>
+    PB 95
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" d="m9 1.5l3 3l3-3m-6 21l3-3l3 3M12 9V4.5m3 7.5h4m-7 3v4.5M9 12H4.5M22 9l-3 3l3 3M1.5 9l3 3l-3 3M9 12l3-3l3 3l-3 3zm4.5-1.5L17 7m0-3v3h3m-9.5 6.5L7 17m-3 0h3v3m3.5-9.5L7 7m0-3v3H4m13 13v-3h3m-6.5-3.5L17 17"/>
+    </svg>
+    Air Conditioner
+  </span>
+</div>
+
+
+      <button class="mt-5 w-full bg-[rgb(90,56,224)] hover:bg-indigo-700 text-white text-sm py-2 rounded-lg">
+        View Details
+      </button>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-sm p-5">
+      <div class="h-32 bg-gray-50 rounded-md mb-4 flex justify-center">
+        <img src="./img/Img (1).png" class="w-64 h-54" alt="">
+      </div>
+
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-semibold text-gray-900">Mercedes</h3>
+          <p class="text-xs text-gray-500">Sport</p>
+        </div>
+        <div class="text-right">
+          <p class="text-indigo-600 font-semibold">$50</p>
+          <p class="text-xs text-gray-500">per day</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 text-xs text-gray-600 mt-4">
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M30 11V5h-6v2H14V4a2.003 2.003 0 0 0-2-2H4a2.003 2.003 0 0 0-2 2v8a2.003 2.003 0 0 0 2 2h8a2.003 2.003 0 0 0 2-2V9a3.003 3.003 0 0 1 3 3v9h-6v-2H5v6h6v-2h6v2a2.003 2.003 0 0 0 2 2h5v2h6v-6h-6v2h-5v-7h5v2h6v-6h-6v2h-5v-4a4.95 4.95 0 0 0-1.025-3H24v2ZM4 12V4h8v8Zm5 11H7v-2h2Zm17 2h2v2h-2Zm0-9h2v2h-2Zm0-9h2v2h-2Z"/>
+    </svg>
+    Automat
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <path d="M3.5 2a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zM4 14V9h1.796q.75 0 1.237.293t.725.85Q8 10.7 8 11.487q0 .792-.242 1.355a1.8 1.8 0 0 1-.732.861Q6.54 14 5.796 14zm1.666-4.194h-.692v3.385h.692q.343 0 .595-.103a1 1 0 0 0 .412-.315q.162-.213.241-.528q.084-.314.083-.74q0-.565-.144-.94a1.1 1.1 0 0 0-.436-.569q-.293-.19-.75-.19Z"/>
+        <path d="M3 0a2 2 0 0 0-2 2v13H.5a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1H11v-4a1 1 0 0 1 1 1v.5a1.5 1.5 0 0 0 3 0V8h.5a.5.5 0 0 0 .5-.5V4.324c0-.616 0-1.426-.294-2.081a1.97 1.97 0 0 0-.794-.907Q14.345.999 13.5 1a.5.5 0 0 0 0 1c.436 0 .716.086.9.195a.97.97 0 0 1 .394.458c.147.328.19.746.201 1.222H13.5a.5.5 0 0 0-.5.5V7.5a.5.5 0 0 0 .5.5h.5v4.5a.5.5 0 0 1-1 0V12a2 2 0 0 0-2-2V2a2 2 0 0 0-2-2zm7 2v13H2V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+      </g>
+    </svg>
+    PB 95
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" d="m9 1.5l3 3l3-3m-6 21l3-3l3 3M12 9V4.5m3 7.5h4m-7 3v4.5M9 12H4.5M22 9l-3 3l3 3M1.5 9l3 3l-3 3M9 12l3-3l3 3l-3 3zm4.5-1.5L17 7m0-3v3h3m-9.5 6.5L7 17m-3 0h3v3m3.5-9.5L7 7m0-3v3H4m13 13v-3h3m-6.5-3.5L17 17"/>
+    </svg>
+    Air Conditioner
+  </span>
+</div>
+
+
+      <button class="mt-5 w-full bg-[rgb(90,56,224)] hover:bg-indigo-700 text-white text-sm py-2 rounded-lg">
+        View Details
+      </button>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-sm p-5">
+      <div class="h-32 bg-gray-50 rounded-md mb-4 flex justify-center">
+        <img src="./img/Img (2).png" class="w-64 h-54" alt="">
+      </div>
+
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-semibold text-gray-900">Mercedes</h3>
+          <p class="text-xs text-gray-500">SUV</p>
+        </div>
+        <div class="text-right">
+          <p class="text-indigo-600 font-semibold">$40</p>
+          <p class="text-xs text-gray-500">per day</p>
+        </div>
+      </div>
+
+     <div class="flex gap-4 text-xs text-gray-600 mt-4">
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M30 11V5h-6v2H14V4a2.003 2.003 0 0 0-2-2H4a2.003 2.003 0 0 0-2 2v8a2.003 2.003 0 0 0 2 2h8a2.003 2.003 0 0 0 2-2V9a3.003 3.003 0 0 1 3 3v9h-6v-2H5v6h6v-2h6v2a2.003 2.003 0 0 0 2 2h5v2h6v-6h-6v2h-5v-7h5v2h6v-6h-6v2h-5v-4a4.95 4.95 0 0 0-1.025-3H24v2ZM4 12V4h8v8Zm5 11H7v-2h2Zm17 2h2v2h-2Zm0-9h2v2h-2Zm0-9h2v2h-2Z"/>
+    </svg>
+    Automat
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <path d="M3.5 2a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zM4 14V9h1.796q.75 0 1.237.293t.725.85Q8 10.7 8 11.487q0 .792-.242 1.355a1.8 1.8 0 0 1-.732.861Q6.54 14 5.796 14zm1.666-4.194h-.692v3.385h.692q.343 0 .595-.103a1 1 0 0 0 .412-.315q.162-.213.241-.528q.084-.314.083-.74q0-.565-.144-.94a1.1 1.1 0 0 0-.436-.569q-.293-.19-.75-.19Z"/>
+        <path d="M3 0a2 2 0 0 0-2 2v13H.5a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1H11v-4a1 1 0 0 1 1 1v.5a1.5 1.5 0 0 0 3 0V8h.5a.5.5 0 0 0 .5-.5V4.324c0-.616 0-1.426-.294-2.081a1.97 1.97 0 0 0-.794-.907Q14.345.999 13.5 1a.5.5 0 0 0 0 1c.436 0 .716.086.9.195a.97.97 0 0 1 .394.458c.147.328.19.746.201 1.222H13.5a.5.5 0 0 0-.5.5V7.5a.5.5 0 0 0 .5.5h.5v4.5a.5.5 0 0 1-1 0V12a2 2 0 0 0-2-2V2a2 2 0 0 0-2-2zm7 2v13H2V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+      </g>
+    </svg>
+    PB 95
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" d="m9 1.5l3 3l3-3m-6 21l3-3l3 3M12 9V4.5m3 7.5h4m-7 3v4.5M9 12H4.5M22 9l-3 3l3 3M1.5 9l3 3l-3 3M9 12l3-3l3 3l-3 3zm4.5-1.5L17 7m0-3v3h3m-9.5 6.5L7 17m-3 0h3v3m3.5-9.5L7 7m0-3v3H4m13 13v-3h3m-6.5-3.5L17 17"/>
+    </svg>
+    Air Conditioner
+  </span>
+</div>
+
+
+      <button class="mt-5 w-full bg-[rgb(90,56,224)] hover:bg-indigo-700 text-white text-sm py-2 rounded-lg">
+        View Details
+      </button>
+    </div>
+
+
+
+    
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-sm p-5">
+      <div class="h-32 bg-gray-50 rounded-md mb-4 flex justify-center">
+        <img src="./img/Img (3).png" class="w-64 h-54" alt="">
+      </div>
+
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-semibold text-gray-900">Porsche</h3>
+          <p class="text-xs text-gray-500">Sedan</p>
+        </div>
+        <div class="text-right">
+          <p class="text-indigo-600 font-semibold">$25</p>
+          <p class="text-xs text-gray-500">per day</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 text-xs text-gray-600 mt-4">
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M30 11V5h-6v2H14V4a2.003 2.003 0 0 0-2-2H4a2.003 2.003 0 0 0-2 2v8a2.003 2.003 0 0 0 2 2h8a2.003 2.003 0 0 0 2-2V9a3.003 3.003 0 0 1 3 3v9h-6v-2H5v6h6v-2h6v2a2.003 2.003 0 0 0 2 2h5v2h6v-6h-6v2h-5v-7h5v2h6v-6h-6v2h-5v-4a4.95 4.95 0 0 0-1.025-3H24v2ZM4 12V4h8v8Zm5 11H7v-2h2Zm17 2h2v2h-2Zm0-9h2v2h-2Zm0-9h2v2h-2Z"/>
+    </svg>
+    Automat
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <path d="M3.5 2a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zM4 14V9h1.796q.75 0 1.237.293t.725.85Q8 10.7 8 11.487q0 .792-.242 1.355a1.8 1.8 0 0 1-.732.861Q6.54 14 5.796 14zm1.666-4.194h-.692v3.385h.692q.343 0 .595-.103a1 1 0 0 0 .412-.315q.162-.213.241-.528q.084-.314.083-.74q0-.565-.144-.94a1.1 1.1 0 0 0-.436-.569q-.293-.19-.75-.19Z"/>
+        <path d="M3 0a2 2 0 0 0-2 2v13H.5a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1H11v-4a1 1 0 0 1 1 1v.5a1.5 1.5 0 0 0 3 0V8h.5a.5.5 0 0 0 .5-.5V4.324c0-.616 0-1.426-.294-2.081a1.97 1.97 0 0 0-.794-.907Q14.345.999 13.5 1a.5.5 0 0 0 0 1c.436 0 .716.086.9.195a.97.97 0 0 1 .394.458c.147.328.19.746.201 1.222H13.5a.5.5 0 0 0-.5.5V7.5a.5.5 0 0 0 .5.5h.5v4.5a.5.5 0 0 1-1 0V12a2 2 0 0 0-2-2V2a2 2 0 0 0-2-2zm7 2v13H2V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+      </g>
+    </svg>
+    PB 95
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" d="m9 1.5l3 3l3-3m-6 21l3-3l3 3M12 9V4.5m3 7.5h4m-7 3v4.5M9 12H4.5M22 9l-3 3l3 3M1.5 9l3 3l-3 3M9 12l3-3l3 3l-3 3zm4.5-1.5L17 7m0-3v3h3m-9.5 6.5L7 17m-3 0h3v3m3.5-9.5L7 7m0-3v3H4m13 13v-3h3m-6.5-3.5L17 17"/>
+    </svg>
+    Air Conditioner
+  </span>
+</div>
+
+
+      <button class="mt-5 w-full bg-[rgb(90,56,224)] hover:bg-indigo-700 text-white text-sm py-2 rounded-lg">
+        View Details
+      </button>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-sm p-5">
+      <div class="h-32 bg-gray-50 rounded-md mb-4 flex justify-center">
+         <img src="./img/Img (4).png" class="w-64 h-54" alt="">
+      </div>
+
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-semibold text-gray-900">Toyota </h3>
+          <p class="text-xs text-gray-500">Sport</p>
+        </div>
+        <div class="text-right">
+          <p class="text-indigo-600 font-semibold">$50</p>
+          <p class="text-xs text-gray-500">per day</p>
+        </div>
+      </div>
+
+     <div class="flex gap-4 text-xs text-gray-600 mt-4">
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M30 11V5h-6v2H14V4a2.003 2.003 0 0 0-2-2H4a2.003 2.003 0 0 0-2 2v8a2.003 2.003 0 0 0 2 2h8a2.003 2.003 0 0 0 2-2V9a3.003 3.003 0 0 1 3 3v9h-6v-2H5v6h6v-2h6v2a2.003 2.003 0 0 0 2 2h5v2h6v-6h-6v2h-5v-7h5v2h6v-6h-6v2h-5v-4a4.95 4.95 0 0 0-1.025-3H24v2ZM4 12V4h8v8Zm5 11H7v-2h2Zm17 2h2v2h-2Zm0-9h2v2h-2Zm0-9h2v2h-2Z"/>
+    </svg>
+    Automat
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <path d="M3.5 2a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zM4 14V9h1.796q.75 0 1.237.293t.725.85Q8 10.7 8 11.487q0 .792-.242 1.355a1.8 1.8 0 0 1-.732.861Q6.54 14 5.796 14zm1.666-4.194h-.692v3.385h.692q.343 0 .595-.103a1 1 0 0 0 .412-.315q.162-.213.241-.528q.084-.314.083-.74q0-.565-.144-.94a1.1 1.1 0 0 0-.436-.569q-.293-.19-.75-.19Z"/>
+        <path d="M3 0a2 2 0 0 0-2 2v13H.5a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1H11v-4a1 1 0 0 1 1 1v.5a1.5 1.5 0 0 0 3 0V8h.5a.5.5 0 0 0 .5-.5V4.324c0-.616 0-1.426-.294-2.081a1.97 1.97 0 0 0-.794-.907Q14.345.999 13.5 1a.5.5 0 0 0 0 1c.436 0 .716.086.9.195a.97.97 0 0 1 .394.458c.147.328.19.746.201 1.222H13.5a.5.5 0 0 0-.5.5V7.5a.5.5 0 0 0 .5.5h.5v4.5a.5.5 0 0 1-1 0V12a2 2 0 0 0-2-2V2a2 2 0 0 0-2-2zm7 2v13H2V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+      </g>
+    </svg>
+    PB 95
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" d="m9 1.5l3 3l3-3m-6 21l3-3l3 3M12 9V4.5m3 7.5h4m-7 3v4.5M9 12H4.5M22 9l-3 3l3 3M1.5 9l3 3l-3 3M9 12l3-3l3 3l-3 3zm4.5-1.5L17 7m0-3v3h3m-9.5 6.5L7 17m-3 0h3v3m3.5-9.5L7 7m0-3v3H4m13 13v-3h3m-6.5-3.5L17 17"/>
+    </svg>
+    Air Conditioner
+  </span>
+</div>
+
+
+      <button class="mt-5 w-full bg-[rgb(90,56,224)] hover:bg-indigo-700 text-white text-sm py-2 rounded-lg">
+        View Details
+      </button>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-xl shadow-sm p-5">
+      <div class="h-32 bg-gray-50 rounded-md mb-4 flex justify-center">
+         <img src="./img/Img (3).png" class="w-64 h-54" alt="">
+      </div>
+
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-semibold text-gray-900">Porsche</h3>
+          <p class="text-xs text-gray-500">SUV</p>
+        </div>
+        <div class="text-right">
+          <p class="text-indigo-600 font-semibold">$40</p>
+          <p class="text-xs text-gray-500">per day</p>
+        </div>
+      </div>
+
+    <div class="flex gap-4 text-xs text-gray-600 mt-4">
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M30 11V5h-6v2H14V4a2.003 2.003 0 0 0-2-2H4a2.003 2.003 0 0 0-2 2v8a2.003 2.003 0 0 0 2 2h8a2.003 2.003 0 0 0 2-2V9a3.003 3.003 0 0 1 3 3v9h-6v-2H5v6h6v-2h6v2a2.003 2.003 0 0 0 2 2h5v2h6v-6h-6v2h-5v-7h5v2h6v-6h-6v2h-5v-4a4.95 4.95 0 0 0-1.025-3H24v2ZM4 12V4h8v8Zm5 11H7v-2h2Zm17 2h2v2h-2Zm0-9h2v2h-2Zm0-9h2v2h-2Z"/>
+    </svg>
+    Automat
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <path d="M3.5 2a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zM4 14V9h1.796q.75 0 1.237.293t.725.85Q8 10.7 8 11.487q0 .792-.242 1.355a1.8 1.8 0 0 1-.732.861Q6.54 14 5.796 14zm1.666-4.194h-.692v3.385h.692q.343 0 .595-.103a1 1 0 0 0 .412-.315q.162-.213.241-.528q.084-.314.083-.74q0-.565-.144-.94a1.1 1.1 0 0 0-.436-.569q-.293-.19-.75-.19Z"/>
+        <path d="M3 0a2 2 0 0 0-2 2v13H.5a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1H11v-4a1 1 0 0 1 1 1v.5a1.5 1.5 0 0 0 3 0V8h.5a.5.5 0 0 0 .5-.5V4.324c0-.616 0-1.426-.294-2.081a1.97 1.97 0 0 0-.794-.907Q14.345.999 13.5 1a.5.5 0 0 0 0 1c.436 0 .716.086.9.195a.97.97 0 0 1 .394.458c.147.328.19.746.201 1.222H13.5a.5.5 0 0 0-.5.5V7.5a.5.5 0 0 0 .5.5h.5v4.5a.5.5 0 0 1-1 0V12a2 2 0 0 0-2-2V2a2 2 0 0 0-2-2zm7 2v13H2V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+      </g>
+    </svg>
+    PB 95
+  </span>
+
+  <span class="flex items-center gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.5" d="m9 1.5l3 3l3-3m-6 21l3-3l3 3M12 9V4.5m3 7.5h4m-7 3v4.5M9 12H4.5M22 9l-3 3l3 3M1.5 9l3 3l-3 3M9 12l3-3l3 3l-3 3zm4.5-1.5L17 7m0-3v3h3m-9.5 6.5L7 17m-3 0h3v3m3.5-9.5L7 7m0-3v3H4m13 13v-3h3m-6.5-3.5L17 17"/>
+    </svg>
+    Air Conditioner
+  </span>
+</div>
+
+
+      <button class="mt-5 w-full bg-[rgb(90,56,224)] hover:bg-indigo-700 text-white text-sm py-2 rounded-lg">
+        View Details
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!----------------------Facts In  Numbers---------------------->
+
+
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <div class="bg-[rgb(90,56,224)] rounded-2xl px-8 py-16 text-center text-white relative overflow-hidden">
+
+    <!-- Background image (optional) -->
+    <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1503376780353-7e6692767b70')] bg-cover bg-center"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+      <h2 class="text-3xl font-bold mb-3">
+        Facts In Numbers
+      </h2>
+      <p class="text-sm text-indigo-100 max-w-xl mx-auto mb-12">
+        Amet cras hac orci lacus. Faucibus ipsum arcu lectus nibh sapien hendrerit
+        ullamcorper. In diam tincidunt tincidunt erat at semper fermentum.
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Item -->
+        <div class="bg-white text-gray-900 rounded-xl px-6 py-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center text-white text-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M469.71 234.6c-7.33-9.73-34.56-16.43-46.08-33.94s-20.95-55.43-50.27-70S288 112 256 112s-88 4-117.36 18.63s-38.75 52.52-50.27 70s-38.75 24.24-46.08 33.97S29.8 305.84 32.94 336s9 48 9 48h86c14.08 0 18.66-5.29 47.46-8c31.6-3 62.6-4 80.6-4s50 1 81.58 4c28.8 2.73 33.53 8 47.46 8h85s5.86-17.84 9-48s-2.04-91.67-9.33-101.4M400 384h56v16h-56zm-344 0h56v16H56z"/><path fill="currentColor" d="M364.47 309.16c-5.91-6.83-25.17-12.53-50.67-16.35S279 288 256.2 288s-33.17 1.64-57.61 4.81s-42.79 8.81-50.66 16.35C136.12 320.6 153.42 333.44 167 335c13.16 1.5 39.47.95 89.31.95s76.15.55 89.31-.95c13.56-1.65 29.62-13.6 18.85-25.84m67.1-66.11a3.23 3.23 0 0 0-3.1-3c-11.81-.42-23.8.42-45.07 6.69a93.9 93.9 0 0 0-30.08 15.06c-2.28 1.78-1.47 6.59 1.39 7.1a455 455 0 0 0 52.82 3.1c10.59 0 21.52-3 23.55-12.44a52.4 52.4 0 0 0 .49-16.51m-351.14 0a3.23 3.23 0 0 1 3.1-3c11.81-.42 23.8.42 45.07 6.69a93.9 93.9 0 0 1 30.08 15.06c2.28 1.78 1.47 6.59-1.39 7.1a455 455 0 0 1-52.82 3.1c-10.59 0-21.52-3-23.55-12.44a52.4 52.4 0 0 1-.49-16.51"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M432 192h16m-384 0h16m-2 19s46.35-12 178-12s178 12 178 12"/></svg>
+          </div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg">540+</h3>
+            <p class="text-sm text-gray-500">Cars</p>
+          </div>
+        </div>
+
+        <div class="bg-white text-gray-900 rounded-xl px-6 py-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center text-white text-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path fill="currentColor" d="M20.628 16.128a3.711 3.711 0 0 1 5.327 5.168l-5.236 5.398a1 1 0 0 1-1.436 0l-5.236-5.398a3.712 3.712 0 0 1 5.328-5.168l.626.645zM12.858 16a4.7 4.7 0 0 0-.699 1.5H7a1.5 1.5 0 0 0-1.493 1.355L5.5 19v.715c0 2.674 3.389 4.785 8.5 4.785q.872-.001 1.678-.087l1.29 1.331C16.04 25.91 15.046 26 14 26c-5.79 0-10-2.567-10-6.285V19a3 3 0 0 1 3-3zM14 2a6 6 0 1 1 0 12a6 6 0 0 1 0-12m0 1.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9"/></svg>
+
+          </div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg">20k+</h3>
+            <p class="text-sm text-gray-500">Customers</p>
+          </div>
+        </div>
+
+        <div class="bg-white text-gray-900 rounded-xl px-6 py-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center text-white text-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M7.5 6V1m10 5V1m4 16v4.5h-18v-3m17.863-10H3.352M.5 18.25v.25h17.9l.15-.25l.234-.491A28 28 0 0 0 21.5 5.729V3.5h-18v2.128A28 28 0 0 1 .743 17.744z" stroke-width="1"/></svg>
+
+          </div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg">25+</h3>
+            <p class="text-sm text-gray-500">Years</p>
+          </div>
+        </div>
+
+        <div class="bg-white text-gray-900 rounded-xl px-6 py-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center text-white text-xl">
+           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><mask id="SVG1AqIOMBq"><path fill="none" stroke="#fff" stroke-dasharray="48" stroke-dashoffset="48" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.64 19.36c-3.52 -3.51 -3.52 -9.21 0 -12.72c3.51 -3.52 9.21 -3.52 12.72 -0c3.52 3.51 3.52 9.21 0 12.72"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="48;0"/></path><g transform="rotate(-100 12 13)"><path d="M12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14Z"><animate fill="freeze" attributeName="d" begin="0.4s" dur="0.2s" values="M12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14Z;M17 13C17 15.7614 14.7614 18 12 18C9.23858 18 7 15.7614 7 13C7 10.2386 12 -2 12 -2C12 -2 17 10.2386 17 13Z"/></path><path fill="#fff" d="M12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14Z"><animate fill="freeze" attributeName="d" begin="0.4s" dur="0.2s" values="M12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14C12 14 12 14 12 14Z;M15 13C15 14.6568 13.6569 16 12 16C10.3431 16 9 14.6568 9 13C9 11.3431 12 2 12 2C12 2 15 11.3431 15 13Z"/></path><animateTransform fill="freeze" attributeName="transform" begin="0.4s" dur="0.3s" type="rotate" values="-100 12 13;65 12 13"/></g></mask><rect width="24" height="24" fill="currentColor" mask="url(#SVG1AqIOMBq)"/></svg>
+
+          </div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg">20m+</h3>
+            <p class="text-sm text-gray-500">Miles</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+     <!-- Mobile App Download Section -->
+
+    <section class="relative  text-black py-20 px-4 overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-gray-900/5 to-transparent"></div>
+        
+        <div class="relative container mx-auto max-w-6xl">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-6">
+                    <h2 class="text-4xl md:text-5xl font-bold text-black leading-tight">
+                        Download mobile app
+                    </h2>
+                    <p class="text-black-100 text-lg leading-relaxed max-w-prose">
+                        Imperdiet ut tristique viverra nunc. Ultrices orci vel auctor cursus 
+                        aliquet cras hendrerit enim condimentum. Condimentum interdum turpis 
+                        nibh placerat massa. Fermentum urna ut at et in. Turpis risus bibendum urna.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-8 pt-4">
+                        <!-- App Store Button -->
+                        
+                        <a href="#" class="bg-black hover:bg-gray-800 transition-all duration-300 rounded-xl px-6 py-4 flex items-center gap-4 group shadow-lg">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 1408 1664">
+                              <path fill="currentColor" style="color: white;" d="M1393 1215q-39 125-123 250q-129 196-257 196q-49 0-140-32q-86-32-151-32q-61 0-142 33q-81 34-132 34q-152 0-301-259Q0 1144 0 902q0-228 113-374q113-144 284-144q72
+                               0 177 30q104 30 138 30q45 0 143-34q102-34 173-34q119 0 213 65q52 36 104 100q-79 67-114 118q-65 94-65 207q0 124 69 223t158 126M1017 42q0 61-29 136q-30 75-93 138q-54 54-108 72q-37 11-104 17q3-149 78-257Q835 41 1011 0q1 3 2.5 11t2.5 11q0 4 .5 10t.5 10"/></svg>
+
+                            <div>
+                                <div class="text-xs text-gray-400">Download on the</div>
+                                <div class="text-xl font-semibold text-white">App Store</div>
+                            </div>
+                        </a>
+                        
+                        <!-- Google Play Button -->
+                        <a href="#" class="bg-black hover:bg-gray-800 transition-all duration-300 rounded-xl px-6 py-4 flex items-center gap-4 group shadow-lg">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 256 283"><path fill="#ea4335" 
+                              d="M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z"/><path fill="#fbbc04" 
+                              d="M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z"/>
+                              <path fill="#4285f4" d="M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z"/>
+                              <path fill="#34a853" d="m120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z"/></svg>
+
+                            <div>
+                                <div class="text-xs text-gray-400">Get it on</div>
+                                <div class="text-xl font-semibold text-white">Google Play</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+              <!-- Right Content - Phone Mockup -->
+                <div class="flex justify-center lg:justify-end">
+                   <div class="relative">
+                     <img 
+     src="./img/240c4ef6-f184-4817-aa78-d3caa5a71125_removalai_preview.png"
+     alt="Mobile App Mockup"
+        class="w-64 sm:w-80 md:w-[400px] lg:w-[600px] h-auto object-contain"/>
+                       </div>
+               </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!---------------Enjoy every mile with adorable companionship.------------------>
+
+
+     <section class="py-10">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="bg-[rgb(90,56,224)] rounded-3xl p-6 md:p-10 relative overflow-hidden">
+
+      <!-- Decorative background -->
+      <div class="absolute top-20 left-10 w-72 h-72 bg-orange-200 rounded-full blur-3xl opacity-30"></div>
+      <div class="absolute top-40 right-10 w-96 h-96 bg-amber-200 rounded-full blur-3xl opacity-30"></div>
+      <div class="absolute bottom-20 left-1/2 w-80 h-80 bg-yellow-200 rounded-full blur-3xl opacity-30"></div>
+
+      <!-- Content -->
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+        <!-- LEFT SIDE - TEXT -->
+        <div class="text-left">
+          <h1 class="text-3xl md:text-5xl font-medium text-white mb-4 leading-tight">
+            Enjoy every mile with<br>adorable companionship.
+          </h1>
+
+          <p class="text-base md:text-lg font-thin text-white mb-6 leading-snug">
+  Amet cras hac orci lacus. Faucibus ipsum arcu lectus nibh sapien <br>
+  bibendum ullamcorper in. Diam tincidunt tincidunt erat
+</p>
+
+
+          <div class="max-w-xl mt-8">
+  <form class="flex flex-col sm:flex-row gap-4 bg-white rounded-3xl shadow-xl p-4">
+    
+    <!-- Input -->
+    <input 
+      type="text"
+      placeholder="City"
+      class="flex-1 px-2 py-2 text-lg text-gray-700 placeholder-gray-400 rounded-2xl font-thin 
+      focus:outline-none focus:ring-2 focus:ring-yellow-400">
+
+    <!-- Button -->
+    <button 
+      type="submit"
+      class="bg-yellow-500 hover:bg-yellow-500 text-gray-900 px-10 py-2 rounded-2xl 
+      text-lg font-semibold transition-all duration-300">
+      Search</button>
+
+  </form>
+</div>
+
+
+
+       
+        </div>
+
+        <!-- RIGHT SIDE - IMAGE -->
+        <div class="flex justify-center lg:justify-end">
+          <img 
+            src="./img/car(3) 1.png"
+            alt="Car"
+            class="w-64 sm:w-80 md:w-96 lg:w-[450px] object-contain"
+          >
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+   <!----------------------FOOTER----------------->
+
+   <footer class=" text-black ">
+        <div class="container max-w-7xl mx-auto px-4 py-10">
+            <!-- Main Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
+                <!-- Column 1: Car Rental Info (Spans 2 columns) -->
+                <div class="lg:col-span-2">
+                    <h3 class="flex items-center gap-2 text-2xl font-bold mb-6"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 512 512">
+    <path fill="currentColor" d="M488 224c-3-5-32.61-17.79-32.61-17.79c5.15-2.66 8.67-3.21 8.67-14.21c0-12-.06-16-8.06-16h-27.14c-.11-.24-.23-.49-.34-.74c-17.52-38.26-19.87-47.93-46-60.95C347.47 96.88 281.76 96 256 96s-91.47.88-126.49 18.31c-26.16 13-25.51 19.69-46 60.95c0 .11-.21.4-.4.74H55.94c-7.94 0-8 4-8 16c0 11 3.52 11.55 8.67 14.21C56.61 206.21 28 220 24 224s-8 32-8 80s4 96 4 96h11.94c0 14 2.06 16 8.06 16h80c6 0 8-2 8-16h256c0 14 2 16 8 16h82c4 0 6-3 6-16h12s4-49 4-96s-5-75-8-80m-362.74 44.94A517 517 0 0 1 70.42 272c-20.42 0-21.12 1.31-22.56-11.44a72.2 72.2 0 0 1 .51-17.51L49 240h3c12 0 23.27.51 44.55 6.78a98 98 0 0 1 30.09 15.06C131 265 132 268 132 268Zm247.16 72L368 352H144s.39-.61-5-11.18c-4-7.82 1-12.82 8.91-15.66C163.23 319.64 208 304 256 304s93.66 13.48 108.5 21.16C370 328 376.83 330 372.42 341Zm-257-136.53a96 96 0 0 1-9.7.07c2.61-4.64 4.06-9.81 6.61-15.21c8-17 17.15-36.24 33.44-44.35c23.54-11.72 72.33-17 110.23-17s86.69 5.24 110.23 17c16.29 8.11 25.4 27.36 33.44 44.35c2.57 5.45 4 10.66 6.68 15.33c-2 .11-4.3 0-9.79-.19Zm347.72 56.11C461 273 463 272 441.58 272a517 517 0 0 1-54.84-3.06c-2.85-.51-3.66-5.32-1.38-7.1a93.8 93.8 0 0 1 30.09-15.06c21.28-6.27 33.26-7.11 45.09-6.69a3.22 3.22 0 0 1 3.09 3a70.2 70.2 0 0 1-.49 17.47Z"/>
+  </svg>Car Rental</h3>
+                    
+                    <h4 class="text-gray-800 text-sm font-medium mt-8 leading-relaxed">
+  Faucibus faucibus <br>
+  pellentesque dictum turpis. <br>
+  Id pellentesque turpis massa a id iaculis lorem turpis <br>
+  euismod. Purus at quisque integer sit. Libero <br>
+  quis sapien tempus pellentesque netus leo feugiat <br>
+  augue ut. Sollicitudin vitae dictum <br>
+  sed vulputate.
+</h4>
+
+
+                    <!-- Social Icons -->
+                    <div class="flex space-x-3 mb-6 gap-2 mt-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><g fill="none"><g clip-path="url(#SVGXv8lpc2Y)"><path fill="currentColor" fill-rule="evenodd" d="M0 12.067C0 18.034 4.333 22.994 10 24v-8.667H7V12h3V9.333c0-3 1.933-4.666 4.667-4.666c.866 0 1.8.133 2.666.266V8H15.8c-1.467 0-1.8.733-1.8 1.667V12h3.2l-.533 3.333H14V24c5.667-1.006 10-5.966 10-11.933C24 5.43 18.6 0 12 0S0 5.43 0 12.067" clip-rule="evenodd"/></g><defs><clipPath id="SVGXv8lpc2Y"><path fill="#fff" d="M0 0h24v24H0z"/></clipPath></defs></g></svg>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20"><path fill="currentColor" d="M13 10a3 3 0 1 1-6 0q.001-.257.049-.5H6v3.997c0 .278.225.503.503.503h6.995a.503.503 0 0 0 .502-.503V9.5h-1.049q.048.243.049.5m-3 2a2 2 0 1 0-.001-4.001A2 2 0 0 0 10 12m2.4-4.1h1.199a.3.3 0 0 0 .301-.3V6.401a.3.3 0 0 0-.301-.301H12.4a.3.3 0 0 0-.301.301V7.6c.001.165.136.3.301.3M10 .4A9.6 9.6 0 0 0 .4 10a9.6 9.6 0 0 0 9.6 9.6a9.6 9.6 0 0 0 9.6-9.6A9.6 9.6 0 0 0 10 .4m5 13.489C15 14.5 14.5 15 13.889 15H6.111C5.5 15 5 14.5 5 13.889V6.111C5 5.5 5.5 5 6.111 5h7.778C14.5 5 15 5.5 15 6.111z"/></svg>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20"><path fill="currentColor" d="M10 .4C4.698.4.4 4.698.4 10s4.298 9.6 9.6 9.6s9.6-4.298 9.6-9.6S15.302.4 10 .4m3.905 7.864q.005.123.005.244c0 2.5-1.901 5.381-5.379 5.381a5.34 5.34 0 0 1-2.898-.85q.221.026.451.025c.886 0 1.701-.301 2.348-.809a1.895 1.895 0 0 1-1.766-1.312a1.9 1.9 0 0 0 .853-.033a1.89 1.89 0 0 1-1.517-1.854v-.023c.255.141.547.227.857.237a1.89 1.89 0 0 1-.585-2.526a5.38 5.38 0 0 0 3.897 1.977a1.891 1.891 0 0 1 3.222-1.725a3.8 3.8 0 0 0 1.2-.459a1.9 1.9 0 0 1-.831 1.047a3.8 3.8 0 0 0 1.086-.299a3.8 3.8 0 0 1-.943.979"/></svg>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20"><path fill="currentColor" d="M11.603 9.833L9.357 8.785C9.161 8.694 9 8.796 9 9.013v1.974c0 .217.161.319.357.228l2.245-1.048c.197-.092.197-.242.001-.334M10 .4C4.698.4.4 4.698.4 10s4.298 9.6 9.6 9.6s9.6-4.298 9.6-9.6S15.302.4 10 .4m0 13.5c-4.914 0-5-.443-5-3.9s.086-3.9 5-3.9s5 .443 5 3.9s-.086 3.9-5 3.9"/></svg>
+
+                    </div>
+
+                </div>
+
+                <!-- Column 2: Useful Links -->
+                <div>
+                   <div class="flex items-start gap-4">
+
+  <!-- ICON -->
+  <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-orange-400">
+   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+    <g fill="none" style="color: white;" stroke="currentColor" stroke-width="1">
+      <path d="M8 14.5C10.5 11 12.5 8 12.5 6a4.5 4.5 0 1 0-9 0c0 2 2 5 4.5 8.5Z"/>
+      <path d="M10 6a2 2 0 1 1-4 0a2 2 0 0 1 4 0Z"/></g></svg>
+
+  </div>
+
+  <!-- TEXT -->
+  <div>
+    <p class=" text-gray-500 text-sm mt-1">
+      Address
+    </p>
+    <h5 class="text-sm font-semibold  text-gray-900 mt-1">
+  Oxford Ave.Cary 27511
+</h5>
+  </div>
+
+</div>
+
+
+                    <h4 class="text-lg font-semibold mb-6 mt-8">Useful links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Vehicles</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> About us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Contact us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Galery</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Vehicles -->
+                <div>
+                    <div class="flex items-start gap-4">
+
+  <!-- ICON -->
+  <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-orange-400">
+   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path fill="currentColor" style="color: white;" d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 
+    .825-.587 1.413T20 20zm8-7L4 8v10h16V8zm0-2l8-5H4zM4 8V6v12z"/></svg>
+
+  </div>
+
+  <!-- TEXT -->
+  <div>
+    <p class=" text-gray-500 text-sm mt-1">
+      Email 
+    </p>
+    <h5 class="text-sm font-semibold  text-gray-900">
+  nwiger@yahoo.com
+</h5>
+  </div>
+
+</div>
+
+                    <h4 class="text-lg font-semibold mb-6 mt-8">Vehicles</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Sedan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Cabriolet</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Pickup</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> Minivan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-500 transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-orange-500"></i> SUV</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Download App -->
+                <div>
+                    
+                    
+  
+  <div class="flex items-start gap-4">
+
+  <!-- ICON -->
+    <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-orange-400">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path fill="currentColor" style="color: white;" d="M17.707 12.293a1 1 0 0 0-1.414 0l-1.594 1.594c-.739-.22-2.118-.72-2.992-1.594s-1.374-2.253-1.594-2.992l1.594-1.594a1 1 0 0 0 0-1.414l-4-4a1 1 0 0 0-1.414
+     0L3.581 5.005c-.38.38-.594.902-.586 1.435c.023 1.424.4 6.37 4.298 10.268s8.844 4.274 10.269 4.298h.028c.528 0 1.027-.208 1.405-.586l2.712-2.712a1 1 0 0 0 0-1.414zm-.127 6.712c-1.248-.021-5.518-.356-8.873-3.712c-3.366-3.366-3.692-7.651-3.712-8.874L7 4.414L9.586 7L8.293 8.293a1 1 0 0 0-.272.912c.024.115.611 2.842 2.271 4.502s4.387 2.247 4.502 2.271a.99.99 0 0 0 .912-.271L17 14.414L19.586 17z"/></svg>
+
+  </div>
+
+  <!-- TEXT -->
+  <div>
+    <p class=" text-gray-500 text-sm mt-1">
+     Phone 
+    </p>
+    <h5 class="text-sm font-semibold  text-gray-900">
+  +537 547-6401
+</h5>
+  </div>
+
+</div>
+
+
+
+                    
+                    <h4 class="text-lg font-semibold mb-4 mt-8">Download App</h4>
+                    
+                    <a href="#" class="inline-block bg-black hover:bg-gray-800 transition-colors rounded-xl p-4 w-full">
+                        <div class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 1408 1664">
+                              <path fill="currentColor" style="color: white;" d="M1393 1215q-39 125-123 250q-129 196-257 196q-49 0-140-32q-86-32-151-32q-61 0-142 33q-81 34-132 34q-152 0-301-259Q0 1144 0 902q0-228 113-374q113-144 284-144q72
+                               0 177 30q104 30 138 30q45 0 143-34q102-34 173-34q119 0 213 65q52 36 104 100q-79 67-114 118q-65 94-65 207q0 124 69 223t158 126M1017 42q0 61-29 136q-30 75-93 138q-54 54-108 72q-37 11-104 17q3-149 78-257Q835 41 1011 0q1 3 2.5 11t2.5 11q0 4 .5 10t.5 10"/></svg>
+
+                            <div>
+                                <div class="text-xs text-gray-400">Download on the</div>
+                                <div class="text-lg font-semibold text-white">App Store</div>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="inline-block bg-black hover:bg-gray-800 transition-colors rounded-xl p-4 w-full mt-6">
+                        <div class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 256 283"><path fill="#ea4335" 
+                              d="M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z"/><path fill="#fbbc04" 
+                              d="M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z"/>
+                              <path fill="#4285f4" d="M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z"/>
+                              <path fill="#34a853" d="m120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z"/></svg>
+
+                            <div>
+                                <div class="text-xs text-gray-400">GET IT ON</div>
+                                <div class="text-lg font-semibold text-white">Google Play</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class=" flex flex-col md:flex-row justify-center items-center ">
+                <p class="text-gray-400 text-sm text-center md:text-left">
+                    &copy;  Copyright Car Rental  2024. Design by Figma. guru
+                </p>
+               
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="./main.js"></script>
+</body>
+</html>
